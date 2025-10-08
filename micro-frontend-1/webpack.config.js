@@ -1,14 +1,35 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-
+const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin');
 module.exports = {
 	mode: 'development',
 	devServer: {
-		port: 8001,
+		port: 8081,
 	},
 	plugins: [
 		new HtmlWebpackPlugin({
 			template: './public/index.html'
+		}),
+		new ModuleFederationPlugin({
+			name: 'microFrontend1',
+			filename: 'remoteEntry.js',
+			exposes: {
+				'./MicroFrontend1Index': './src/index'
+			}
 		})
-	]
+	],
+	module: {
+		rules: [
+			{
+				test: /\.js?$/,
+				loader: 'babel-loader',
+				options: {
+					presets: [
+						'@babel/preset-env',
+						'@babel/preset-react'
+					]
+				}
+			}
+		]
+	}
 };
 

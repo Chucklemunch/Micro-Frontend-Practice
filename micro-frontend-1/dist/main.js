@@ -15,7 +15,7 @@
   \**********************/
 /***/ (() => {
 
-eval("{console.log('micro-frontend-1');\n\n\n//# sourceURL=webpack://micro-frontend-1/./src/index.js?\n}");
+eval("{console.log('micro-frontend-1');\n\n//# sourceURL=webpack://micro-frontend-1/./src/index.js?\n}");
 
 /***/ })
 
